@@ -1,0 +1,85 @@
+##BFSI Payment System##
+
+BFSI Payment System is a Java Spring Boot project that provides a robust API-based payment platform for banking, financial services, and insurance operations. It allows secure, fast, and reliable payment processing between users and institutions, with support for Docker deployment and Kafka messaging.
+
+##Features##
+
+API-based Payment Processing – Easily integrate with other systems via REST APIs.
+
+Kafka Messaging – Asynchronous event-driven architecture using Apache Kafka.
+
+Spring Boot – Built on Spring Boot for rapid development and deployment.
+
+Docker Support – Run the application and Kafka in containers for consistent environments.
+
+JSON Serialization – Supports JSON for input/output and messaging formats.
+
+##Technologies Used##
+
+Java 17 – Core programming language
+
+Spring Boot 3.x – Application framework
+
+Apache Kafka – Event streaming and messaging
+
+Docker – Containerization for easy deployment
+
+Maven – Build and dependency management
+
+Jackson – JSON serialization and deserialization
+
+##Installation & Setup##
+1. Clone the repository
+git clone https://github.com/<your-username>/bfsi-payment-system.git
+cd bfsi-payment-system
+2. Using Maven (without Docker)
+mvn clean install
+mvn spring-boot:run
+3. Using Docker
+
+##Build the Docker image##
+
+docker build -t bfsi-payment-system .
+
+Run the application container
+
+docker run -p 8080:8080 bfsi-payment-system
+
+Kafka in Docker
+You can also run Kafka in a container:
+
+docker run -d --name zookeeper -p 2181:2181 zookeeper:3.7
+docker run -d --name kafka -p 9092:9092 --link zookeeper wurstmeister/kafka
+
+Update application.properties or KafkaConfig.java with Kafka container IP/port if needed.
+
+Usage
+
+Access API endpoints at http://localhost:8080/api/...
+
+Kafka events can be produced and consumed via configured topics.
+
+Customize producers, serializers, and topics in KafkaConfig.java.
+
+Project Structure
+bfsi-payment-system/
+│
+├─ src/main/java/com/bfsi/payment_service/
+│   ├─ config/          # Kafka and application configuration
+│   ├─ event/           # Event classes for Kafka messaging
+│   └─ controller/      # REST API controllers
+│
+├─ src/main/resources/
+│   └─ application.properties
+│
+├─ Dockerfile           # Docker image build instructions
+├─ pom.xml              # Maven dependencies
+└─ README.md
+
+##Contribution##
+
+Feel free to fork the repository, make improvements, and submit pull requests. Please follow standard Java/Spring Boot coding conventions.
+
+License
+
+Open source and free to use for personal or educational purposes.
